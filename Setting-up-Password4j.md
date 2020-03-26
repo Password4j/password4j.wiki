@@ -5,6 +5,8 @@ Learn how to install properly **Password4j** and integrate it in your project.
 ## Prerequisites
 Password4j runs on **Java 8**, **Java 9**, **Java 10** and **Java 11** by any vendor. You should not find any issue unless you are using a custom homemade JVM.
 
+The minimum supported **Android API** level is 26.
+
 ## Setup 
 If you are working on a Maven project, you can add the following dependency
 ```xml
