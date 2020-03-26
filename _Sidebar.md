@@ -2,3 +2,4 @@
 
 [Home](.)
  * [Setup](./Setting-up-Password4j)
+ * [Usage](./Usage-of-Password4j)
