@@ -1,4 +1,3 @@
-# How to use it
 This page contains links to most common usages of Password4j.
 
 ## Hashing
