@@ -69,3 +69,17 @@ Hash hash = Password.hash("password")
                     .with(pbkdf2);
 ```
 The pepper is always prepended to the password.
+
+## With configuration file
+In order to avoid code duplication and make more readable the code, you can define the parameters in the `psw4j.properties` file
+```properties
+hash.pbkdf2.algorithm=SHA256
+hash.pbkdf2.iterations=64000
+hash.pbkdf2.length=256
+```
+and invoke the hash function like this:
+```java
+Password.hash("password").withPBKDF2();
+```
+Parameters are read from the `psw4j.properties` file and there's no need to explicit them in your code.
+This also make the configuration portable in different systems.
