@@ -1,85 +1,37 @@
 **PBKDF2** (Password-Based Key Derivation Function 2) is a key derivation function with a sliding computational cost, used to reduce vulnerabilities to brute force attacks.
 
-## Create a PBKDF2 instance
-This instance stores in an object the configuration for PBKDF2. It could be used to hash directly a password but it is not recommended.
-
-In order to create a singleton instance:
+## How to hash passwords
+Hashing passwords with PBKDF2 can be done quite easily.
 ```java
-Hmac algorithm = Hmac.SHA256;
-int iterations = 1000;
-int keyLength = 512;
+Hash hash = Password.hash(plainTextPassword).withPBKDF2();
 
-PBKDF2Function pbkdf2 = PBKDF2.getInstance(algorithm, iterations, 512);
+hash.getResult(); // $3$42949672960256$YWJj$/WTQfTTc8Hg8GlplP0LthpgdElUG+I3MyuvK8MI4MnQ=
 ```
-The instances are always cached and identified uniquely by their parameters (algorithm, number of iterations and length of the derived key).
+This approach takes the parameters <sup>see [Parameters section](#Parameters)</sup> from `psw4j.properties` file.
+However it's possible to define parameters, salt and pepper programmatically.
 
-Here it is a short description of each argument:
-<table>
-  <tr>
-    <td><b>algorithm</b></td>
-    <td>The <i>hash-based message authentication code</i> (HMAC) to be applied to the password and the salt</td>
-  </tr>
-  <tr>
-    <td><b>iterations</b></td>
-    <td>How many times the process is repeated</td>
-  </tr>
-  <tr>
-    <td><b>length</b></td>
-    <td>The length of the derived key</td>
-  </tr>
-</table>
+### Define PBKDF2 parameters
+You can define an singleton instance of PBKDF2 with 1000 iterations and SHA-512 as HMAC as a pseudorandom function that produces a key length of 256
 
-## Hash the password
-This instance can be used like this
 ```java
-Hash hash = Password.hash("password").with(pbkdf2);
+PBKDF2Function myPBKDF2 = PNKDF2Function.getInstance(Hmac.SHA512, 1000, 256);
 
-storeHash(hash.getResult());
-storeSalt(hash.getSalt());
+Hash hash = Password.hash(plainTextPassword).with(myPBKDF2);
+
 ```
-In this case the salt is randomly auto generated and has a length of 64 bytes by default.
+The HMAC is defined via `com.password4j.types.Hmac` enum. In case your JVM does not support a specific HMAC declared in this enum a `UnsupportedOperationException` is thrown.
+On the other hand, if you want to use a HMAC function not listed in the enum, you can specify it as a `String`
 
-### Add Salt
-Optionally you can use a custom salt
-#### Random salt
-You can specify the length of the random salt:
 ```java
-int saltLength = 128;
+PBKDF2Function myPBKDF2 = PNKDF2Function.getInstance("HAVAL", 1000, 256);
 
-Hash hash = Password.hash("password")
-                    .addRandomSalt(saltLength)
-                    .with(pbkdf2);
-```
-#### Specify salt
-```java
-String salt = "my salt";
+Hash hash = Password.hash(plainTextPassword).with(myPBKDF2);
 
-Hash hash = Password.hash("password")
-                    .addSalt(salt)
-                    .with(pbkdf2);
 ```
+### Define salt
 
-### Add Pepper
-Optionally you can use a custom pepper
-```java
-String pepper = "my pepper";
+## How to check the hash
 
-Hash hash = Password.hash("password")
-                    .addPepper(pepper)
-                    .with(pbkdf2);
-```
-The pepper is always prepended to the password.
+## How to update the hash
 
-## With configuration file
-In order to avoid code duplication and make more readable the code, you can define the parameters in the `psw4j.properties` file
-```properties
-hash.pbkdf2.algorithm=SHA256
-hash.pbkdf2.iterations=64000
-hash.pbkdf2.length=256
-```
-and invoke the hash function like this:
-```java
-Password.hash("password").withPBKDF2();
-```
-Parameters are read from the `psw4j.properties` file and there's no need to explicit them in your code.
-This also make the configuration portable in different systems.
+## Parameters
