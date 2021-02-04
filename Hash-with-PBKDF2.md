@@ -14,7 +14,7 @@ However it's possible to define parameters, salt and pepper programmatically.
 You can define an singleton instance of PBKDF2 with 1000 iterations and SHA-512 as HMAC as a pseudorandom function that produces a key length of 256
 
 ```java
-PBKDF2Function myPBKDF2 = PNKDF2Function.getInstance(Hmac.SHA512, 1000, 256);
+PBKDF2Function myPBKDF2 = PBKDF2Function.getInstance(Hmac.SHA512, 1000, 256);
 
 Hash hash = Password.hash(plainTextPassword).with(myPBKDF2);
 
@@ -23,7 +23,7 @@ The HMAC is defined via `com.password4j.types.Hmac` enum. In case your JVM does 
 On the other hand, if you want to use a HMAC function not listed in the enum, you can specify it as a `String`
 
 ```java
-PBKDF2Function myPBKDF2 = PNKDF2Function.getInstance("HAVAL", 1000, 256);
+PBKDF2Function myPBKDF2 = PBKDF2Function.getInstance("HAVAL", 1000, 256);
 
 Hash hash = Password.hash(plainTextPassword).with(myPBKDF2);
 
