@@ -112,3 +112,13 @@ if(update.isVerified())
 }
 
 ```
+
+You can switch to any other hashing function offered by Password4j (for example Argon2)
+```java
+PBKDF2Function oldFunction = AlgorithmFinder.getPBKDF2Function();
+Argon2Function newFunction = AlgorithmFinder.getArgon2Function();
+
+HashUpdate update = Password.check(userProvidedPassword, hashFromDB).addSalt(saltFromDB)
+                            .andUpdate()
+                            .addNewRandomSalt().with(oldFunction, newFunction);
+```
