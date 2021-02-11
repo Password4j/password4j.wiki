@@ -35,7 +35,7 @@ This approach takes the parameters from `psw4j.properties` file (like `Algorithm
 However it's possible to use user-defined parameters as we saw previously
 
 ```java
-PBKDF2 myPbkdf2 = PBKDF2Function.getInstance("HAVAL", 2000, 128);
+PBKDF2Function myPbkdf2 = PBKDF2Function.getInstance("HAVAL", 2000, 128);
 
 Password.hash(plainTextPassword).with(myPbkdf2);
 
@@ -86,12 +86,29 @@ Alternatively you can define your own parameters
 String hashFromDB = getHashFromDatabase(user);
 String saltFromDB = getSaltFromDatabase(user);
 
-PBKDF2 myPbkdf2 = PBKDF2Function.getInstance("HAVAL", 2000, 128);
+PBKDF2Function myPbkdf2 = PBKDF2Function.getInstance("HAVAL", 2000, 128);
 
 boolean verified = Password.check(userProvidedPassword, hashFromDB).addSalt(saltFromDB).with(myPbkdf2);
 ```
 
 
-## How to update the hash
+## :arrows_counterclockwise: How to update the hash
+If you want to migrate your cryptographic hashes from the original configuration to a more secure one, you can refresh them during the first user login.
+```java
+String hashFromDB = getHashFromDatabase(user);
+String saltFromDB = getSaltFromDatabase(user);
 
-## Parameters
+PBKDF2Function myPbkdf2 = PBKDF2Function.getInstance(Hmac.SHA512, 100000, 4096);
+
+HashUpdate update = Password.check(userProvidedPassword, hashFromDB).addSalt(saltFromDB)
+                            .andUpdate()
+                            .addNewRandomSalt().with(myPbkdf2);
+
+if(update.isVerified()) 
+{
+    Hash newHash = update.getHash();
+    storeNewHash(user, newHash.getHash());
+    storeNewSalt(user, newHash.getSalt());
+}
+
+```
