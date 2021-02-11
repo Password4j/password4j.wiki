@@ -29,7 +29,7 @@ Hashing passwords with PBKDF2 can be done quite easily.
 ```java
 Hash hash = Password.hash(plainTextPassword).withPBKDF2();
 
-hash.getResult(); // $3$42949672960256$YWJj$/WTQfTTc8Hg8GlplP0LthpgdElUG+I3MyuvK8MI4MnQ=
+hash.getResult(); // /WTQfTTc8Hg8GlplP0LthpgdElUG+I3MyuvK8MI4MnQ=
 ```
 This approach takes the parameters from `psw4j.properties` file (like `AlgorithmFinder.getPBKDF2Instance()`).
 However it's possible to use user-defined parameters as we saw previously
