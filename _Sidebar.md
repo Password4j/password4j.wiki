@@ -1,6 +1,6 @@
-![https://i.imgur.com/1C6H0Xw.png](https://i.imgur.com/1C6H0Xw.png)
+[![Password4j documentation](https://i.imgur.com/1C6H0Xw.png)](https://github.com/Password4j/password4j/wiki)
 ***
 
-[Home](.)
- * [Setup](./Setting-up-Password4j)
- * [Usage](./Usage-of-Password4j)
+**[Setup](./Setting-up-Password4j)**
+
+**[Usage](./Usage-of-Password4j)**
