@@ -1,3 +1,4 @@
+# Password4j Documentation
 Welcome to **Password4j** - the open source Java package that keeps safe user passwords.
 
 This wiki is the main source of documentation for developers working with (or contributing to) the Password4j project.<br/><br/><br/><br/>
