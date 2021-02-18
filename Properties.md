@@ -99,6 +99,40 @@ It defines the desired length of the final derived key
 
 If omitted, the default value is `64`
 
+## Argon2
+This set of properties is used when using a `Argon2Function` (`.withArgon2()`) or `AlgorithmFinder.getArgon2Instance()`
+
+### `hash.argon2.memory` (int)
+It defines amount of memory (in kibibytes) to use.
+
+If omitted, the default value is `12`
+
+### `hash.argon2.iterations` (int)
+It defines number of iterations to perform.
+
+If omitted, the default value is `20`
+
+### `hash.argon2.parallelism` (int)
+It defines the degree of parallelism (number of threads to be used in the computation).
+
+If omitted, the default value is `2`
+
+### `hash.argon2.length	` (int)
+It defines the desired length of the final derived key.
+
+If omitted, the default value is `32`
+
+### `hash.argon2.type` (String)
+It defines the desired type of the algorithm. Possible values are `d` for Argon2d, `i` for Argon2i or `id` for Argon2id.
+
+If omitted, the default value is `id`
+
+### `hash.argon2.version` (int)
+It defines the version of the algorithm to use.
+
+If omitted, the default value is `19`
+
+
 # Example file
 The following is an example file and should never be used in production.
 ```properties
