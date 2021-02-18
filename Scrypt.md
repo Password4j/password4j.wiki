@@ -21,7 +21,13 @@ Alternatively if you have defined the parameters in the `psw4j.properties` file
 ```java
 SCryptFunction scrypt = AlgorithmFinder.getSCryptInstance();
 ```
+Additionally you can create a `SCryptFunction` singleton instance from the hash, since all the parameters required are stored into it.
 
+```java
+String hashed = "$s0$e0801$c2FsdA==$dFcxr0SE8yOWiWntoomu7gBbWQOsVh5kpayhIXl793NO+f1YQi4uIhg7ysup7Ie6DIO3oueI8Dzg2gZGNDPNpg==";
+
+SCryptFunction scrypt = SCryptFunction.getInstanceFromHash(hashed);
+```
 
 ## #️⃣ How to hash passwords
 Hashing passwords with scrypt can be done quite easily.
