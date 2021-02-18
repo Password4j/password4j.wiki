@@ -17,7 +17,7 @@ Hash hash = Password.hash(password)
                     .withXXX()               // hash with a function defined in the psw4j.properties file (replace XXX with the name of the function)
                     .with(function);         // hash with a user-defined function
 ```
-`withXXX()` is replaced with:
+Replace `withXXX()` with:
 * `withPBKDF2()` for [PBKDF2](PBKDF2)
 * `withCompressedPBKDF2()` for [Compressed PBKDF2](CompressedPBKDF2)
 * `withBCrypt()` for [bcrypt](BCrypt)
@@ -44,7 +44,7 @@ boolean verified = Password.check(hash, password)
                     .withXXX()               // check with a function defined in the psw4j.properties file
                     .with(function);         // check with a user-defined function
 ```
-`withXXX()` is replaced with:
+Replace `withXXX()` with:
 * `withPBKDF2()` for [PBKDF2](PBKDF2)
 * `withCompressedPBKDF2()` for [Compressed PBKDF2](CompressedPBKDF2)
 * `withBCrypt()` for [bcrypt](BCrypt)
@@ -77,7 +77,7 @@ HashUpdate update = Password.check(hash, password)
                     .withXXX(function)          // check with a function defined in the psw4j.properties file and hash with a user-defined function
                     .with(oldF, newF);          // check with a user-defined function and hash with a different user-defined function
 ```
-`withXXX(function)` is replaced with:
+Replace `withXXX(function)` with:
 * `withPBKDF2(function)` for [PBKDF2](PBKDF2)
 * `withCompressedPBKDF2(function)` for [Compressed PBKDF2](CompressedPBKDF2)
 * `withBCrypt(function)` for [bcrypt](BCrypt)
