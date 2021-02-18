@@ -5,7 +5,7 @@ The properties file should always be located in your _resources folder_ and name
 
 _e.g._
 ```bash
-java -Dpsw4j.configuration=path/to/my/file.properties ...
+java -Dpsw4j.configuration=path/to/my/file.properties myApp.jar
 ```
 
 # Properties
@@ -64,6 +64,7 @@ It defines the delimiter used in the compressed form (applicable only with `Comp
 If omitted, the default value is `$`
 
 ## bcrypt
+This set of properties is used when using a `BCryptFunction` (`.withBCrypt()`) or `AlgorithmFinder.getBCryptInstance()`
 ### `hash.bcrypt.minor` (char)
 It defines the minor version of bcrypt (`a`, `x`, `y` or `b`). The suggested version of the algorithm is `b`, the latest one. The other versions should be used only for backward compatibility reasons and we recommend to update your hashes as soon as possible.
 
@@ -73,6 +74,31 @@ If omitted, the default value is `b`
 Defines the number of rounds expressed as exponent of base 2.
 
 If omitted, the default value is `10` (2<sup>10</sup> = 1024)
+
+
+## scrypt
+This set of properties is used when using a `SCryptFunction` (`.withSCrypt()`) or `AlgorithmFinder.getSCryptInstance()`
+
+### `hash.scrypt.workfactor` (int)
+It defines the CPU/memory cost. Must be a power of 2.
+
+If omitted, the default value is `32768`
+
+### `hash.scrypt.resources` (int)
+It defines the size of memory blocks.
+
+If omitted, the default value is `8`
+
+### `hash.scrypt.parallelization` (int)
+It defines the cost of parallelisation for an attacker.
+
+If omitted, the default value is `1`
+
+### `hash.scrypt.derivedKeyLength` (int)
+It defines the desired length of the final derived key
+
+If omitted, the default value is `64`
+
 # Example file
 The following is an example file and should never be used in production.
 ```properties
