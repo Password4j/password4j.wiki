@@ -21,3 +21,104 @@ Alternatively if you have defined the parameters in the `psw4j.properties` file
 ```java
 SCryptFunction scrypt = AlgorithmFinder.getSCryptInstance();
 ```
+
+
+## #️⃣ How to hash passwords
+Hashing passwords with scrypt can be done quite easily.
+
+```java
+Hash hash = Password.hash(plainTextPassword).withSCrypt();
+
+hash.getResult(); // $s0$e0801$c2FsdA==$dFcxr0SE8yOWiWntoomu7gBbWQOsVh5kpayhIXl793NO+f1YQi4uIhg7ysup7Ie6DIO3oueI8Dzg2gZGNDPNpg==
+```
+This approach takes the parameters from `psw4j.properties` file (like `AlgorithmFinder.getSCryptInstance()`).
+However it's possible to use user-defined parameters as we saw previously
+
+```java
+SCryptFunction myScrypt = SCryptFunction.getInstance(16384, 8, 2, 128);
+
+Password.hash(plainTextPassword).with(myScrypt);
+
+```
+### Add salt
+You have two way to define the cryptographic salt.
+#### Explicit
+Method `addSalt(String)` make you define the intended salt.
+```java
+Hash hash = Password.hash(plainTextPassword).addSalt("a1b2c3d4").withSCrypt();
+```
+For security reasons, the salt must never be the same.
+
+#### Randomly
+Method `addRandomSalt(int)` adds a random generated salt with a defined length (in bytes)
+```java
+Hash hash = Password.hash(plainTextPassword).addRandomSalt(42).withSCrypt();
+```
+Alternatively, you can use `addRandomSalt()` (no arguments) to define a random salt of 64 bytes
+```java
+Hash hash = Password.hash(plainTextPassword).addRandomSalt().withSCrypt();
+```
+
+### Add pepper
+
+Method `addPepper(CharSequence)` make you define the intended pepper.
+
+```java
+Hash hash = Password.hash(plainTextPassword).addPepper("AlicePepper").withSCrypt();
+```
+
+Alternatively you can define the pepper in the `psw4j.properties` file at the property `global.pepper`
+```java
+Hash hash = Password.hash(plainTextPassword).addPepper().withSCrypt();
+```
+
+The pepper is always prepended.
+
+## ✔️  How to check the hash
+Ideally the hash is retrieved from the database. Once retrieved you can check the user-provided passwords against the hash from your database.
+The salt is always encoded within the hash.
+```java
+String hashFromDB = getHashFromDatabase(user);
+
+boolean verified = Password.check(userProvidedPassword, hashFromDB).withSCrypt();
+```
+The parameters used are taken from your `psw4j.properties` file.
+Alternatively you can define your own parameters
+```java
+String hashFromDB = getHashFromDatabase(user);
+
+SCryptFunction myScrypt = SCryptFunction.getInstance(16384, 8, 2, 128);
+
+boolean verified = Password.check(userProvidedPassword, hashFromDB).with(myScrypt);
+```
+
+
+## :arrows_counterclockwise: How to update the hash
+If you want to migrate your cryptographic hashes from the original configuration to a more secure one, you can refresh them during the first user login.
+```java
+String hashFromDB = getHashFromDatabase(user);
+
+SCryptFunction myScrypt = SCryptFunction.getInstance(16384, 8, 2, 128);
+
+HashUpdate update = Password.check(userProvidedPassword, hashFromDB)
+                            .andUpdate()
+                            .addNewRandomSalt().with(myScrypt);
+
+if(update.isVerified()) 
+{
+    Hash newHash = update.getHash();
+    storeNewHash(user, newHash.getHash());
+}
+
+```
+
+You can switch to any other hashing function offered by Password4j (for example Argon2)
+```java
+PBKDF2Function oldFunction = AlgorithmFinder.getSCryptFunction();
+Argon2Function newFunction = AlgorithmFinder.getArgon2Function();
+
+HashUpdate update = Password.check(userProvidedPassword, hashFromDB)
+                            .andUpdate()
+                            .addNewRandomSalt().with(oldFunction, newFunction);
+```
+
