@@ -11,6 +11,6 @@
 ### 🔑 [Argon2](Argon2)
 ***
 ### 📝  [Properties](Properties)
-### 🎯  [Recommended settings](RecommendedSettings)
+### 🎯  [Recommended settings](Recommended-settings)
 ***
 ### 🍺 [Developer guide](DeveloperGuide)
