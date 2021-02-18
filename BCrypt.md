@@ -23,6 +23,14 @@ Alternatively if you have defined the parameters in the `psw4j.properties` file
 BCryptFunction bcrypt = AlgorithmFinder.getBCryptInstance();
 ```
 
+Additionally you can create a `BCryptFunction` singleton instance from the hash, since all the parameters required are stored into it.
+
+```java
+String hashed = "$2y$06$9JujYcoWPmifvFA3RUP90e5rSEHAb5Ye6iv3.G9ikiHNv5cxjNEse";
+
+BCryptFunction bcrypt = BCryptFunction.getInstanceFromHash(hashed);
+```
+
 ## #️⃣ How to hash passwords
 Hashing passwords with bcrypt can be done quite easily.
 
