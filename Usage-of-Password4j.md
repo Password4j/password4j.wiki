@@ -42,6 +42,6 @@ HashUpdate update = Password.check(hash, plainTextPassword)...andUpdate()...
 It always contains:
 | Attribute | Example |
 |-|-|
-| A `boolean` which tells if the check hash passed. | `update.isVerified() ` |
+| A `boolean` which tells if the check is passed. | `update.isVerified() ` |
 | An `Hash` object containing the information of the refreshed hash. If the check has not passed, this is `null`. | `update.getHash()` |
 
