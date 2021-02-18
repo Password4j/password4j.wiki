@@ -114,7 +114,7 @@ if(update.isVerified())
 
 You can switch to any other hashing function offered by Password4j (for example Argon2)
 ```java
-PBKDF2Function oldFunction = AlgorithmFinder.getSCryptFunction();
+SCryptFunction oldFunction = AlgorithmFinder.getSCryptFunction();
 Argon2Function newFunction = AlgorithmFinder.getArgon2Function();
 
 HashUpdate update = Password.check(userProvidedPassword, hashFromDB)
