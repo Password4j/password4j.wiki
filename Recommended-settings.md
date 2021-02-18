@@ -91,5 +91,43 @@ long realElapsed = result.getElapsed() // 240
 ```
 In this example a scrypt implementation that hashes a password (Shannon Entropy Index = 4.80) in less than 300 milliseconds must have a work factor of 32768 and a resources less or equals to 9. The real elapsed time for this configuration is 240 milliseconds.
 
+
+# Argon2
+In order to be effective, Argon2 should take at least 500-1000ms in order to produce a GPU resistant hash.
+### Memory
+It depends on your system capacity. We can recommend at least 12 kiB.
+
+### Iterations
+It depends on your system capacity. We can recommend at least 20.
+
+### Parallelism
+It depends on how many cores have your system. It should be at most the number of available cores multiplied by 2.
+
+### Output length
+At least 32.
+
+### Type
+Always use Argon2id
+
+### Version
+Always use the latest version (19)
+
+### Responsiveness
+If your application requires `n` milliseconds in order to hash a password and you don't know what work factor to use, you can use the `SystemChecker` tool.
+```java
+long maxMilliseconds = 500;
+int memory = 4096;
+int threads = 2;
+int outputLength = 128;
+Argon2 type = Argon2.ID;
+
+BenchmarkResult<Argon2Function> result = SystemChecker.benchmarkForArgon2(n, memory, threads, outputLength, type);
+
+
+int iterations = result.getPrototype().getIterations(); // 219
+long realElapsed = result.getElapsed() // 468
+```
+In this example an Argon2 implementation that hashes a password (Shannon Entropy Index = 4.80) in less than 500 milliseconds must use 219 iterations, 4MB of memory and 2 threads. The real elapsed time for this configuration is 468 milliseconds.
+
 # Message Digest
 Never use it. It is shipped in this library for backward-compatibility.
