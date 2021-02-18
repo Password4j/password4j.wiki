@@ -6,10 +6,11 @@ In this page you will find advices on which configuration is better.
 | **Message Digest** | :x: | :x: | :x: | :x: | :x: | :x: |
 | **PBKDF2** | :x: | ✅  | :x: | :x: | :x: | :x: |
 | **bcrypt** | 🟡   | ✅  | ✅  | :x: | :x: | ✅ |
-| **scrypt** |  ✅ | ✅  | ✅  | 🟡   | :x: | :x: |
-| **Argon2** | ✅ | ✅  |✅   | ✅  | ✅ (`d`, `id`) | ✅ (`i`, `id`) |
+| **scrypt** |  ✅ | ✅  | ✅ > 100ms  | 🟡   | :x: | :x: |
+| **Argon2** | ✅ | ✅  |✅ > 100ms  | ✅  | ✅ (`d`, `id`) | ✅ (`i`, `id`) |
 
 # PBKDF2
+Not recommended due to its vulnerabilities to GPU/ASIC attacks.
 ### Algorithm
 If your JVM supports it, use SHA-512 or SHA-256 if not present.
 
@@ -55,12 +56,40 @@ If your application requires `n` milliseconds in order to hash a password and yo
 long n = 300;
 BenchmarkResult<BCryptFunction> result = SystemChecker.benchmarkBcrypt(n);
 
-int numberOfIterations = result.getPrototype().getLogarithmicRounds(); // 12
+int rounds = result.getPrototype().getLogarithmicRounds(); // 12
 long realElapsed = result.getElapsed() // 247
 ```
 In this example a bcrypt implementation that hashes a password (Shannon Entropy Index = 4.80) in less than 300 milliseconds must have at most 12 rounds. The real elapsed time for this configuration is 247 milliseconds.
 
+# scrypt
+Use it if you are sure that side-channel attacks are not possible in your target system.
+### Work Factor
+Always use a work factor of 2<sup>14</sup> or greater.
 
+### Resources
+8 should be optimal since cache line sizes haven't changed in the last years.
+
+### Parallelisation
+1 should be optimal for most cases.
+
+### Responsiveness
+If your application requires `n` milliseconds in order to hash a password and you don't know what work factor to use, you can use the `SystemChecker` tool.
+```java
+long n = 300;
+BenchmarkResult<SCryptFunction> result = SystemChecker.findWorkFactorForSCrypt(n, 8, 1);
+
+int workFactor = result.getPrototype().getWorkFactor(); // 32768
+long realElapsed = result.getElapsed() // 218
+```
+Once you have the work factor, you can run a similar test for the block size (resource)
+```java
+long n = 300;
+BenchmarkResult<SCryptFunction> result = SystemChecker.findResourcesForSCrypt(n, 32768, 1);
+
+int resources = result.getPrototype().getResources(); // 9
+long realElapsed = result.getElapsed() // 240
+```
+In this example a scrypt implementation that hashes a password (Shannon Entropy Index = 4.80) in less than 300 milliseconds must have a work factor of 32768 and a resources less or equals to 9. The real elapsed time for this configuration is 240 milliseconds.
 
 # Message Digest
 Never use it. It is shipped in this library for backward-compatibility.
