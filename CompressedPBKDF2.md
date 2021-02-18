@@ -24,7 +24,9 @@ CompressedPBKDF2Function pbkdf2 = CompressedPBKDF2Function.getInstanceFromHash(h
 ```
 
 ## #️⃣ How to hash passwords
-_See [how to hash passwords with PBKDF2](PBKDF2#%EF%B8%8F⃣-how-to-hash-passwords) first._ This section is very similar, but uses `withCompressedPBKDF2()` instead of `withPBKDF2()`
+_See [how to hash passwords with PBKDF2](PBKDF2#%EF%B8%8F⃣-how-to-hash-passwords) first._ 
+
+This section is very similar, but uses `withCompressedPBKDF2()` instead of `withPBKDF2()`
 
 ```java
 Hash hash = Password.hash(plainTextPassword).withCompressedPBKDF2();
@@ -32,7 +34,9 @@ Hash hash = Password.hash(plainTextPassword).withCompressedPBKDF2();
 hash.getResult(); // $3$42949672960256$YWJj$/WTQfTTc8Hg8GlplP0LthpgdElUG+I3MyuvK8MI4MnQ=
 ```
 ## ✔️ How to check the hash
-_See [how to check the hash with PBKDF2](PBKDF2#%EF%B8%8F--how-to-check-the-hash) first._ This section is very similar, but uses `withCompressedPBKDF2()` instead of `withPBKDF2()`
+_See [how to check the hash with PBKDF2](PBKDF2#%EF%B8%8F--how-to-check-the-hash) first._ 
+
+This section is very similar, but uses `withCompressedPBKDF2()` instead of `withPBKDF2()`
 ```java
 String hashFromDB = getHashFromDatabase(user);
 String saltFromDB = getSaltFromDatabase(user);
@@ -41,7 +45,9 @@ boolean verified = Password.check(userProvidedPassword, hashFromDB).addSalt(salt
 ```
 
 ## :arrows_counterclockwise: How to update the hash
-_See [how to update the hash with PBKDF2](PBKDF2#arrows_counterclockwise-how-to-update-the-hash) first._ This section is very similar, but uses `withCompressedPBKDF2()` instead of `withPBKDF2()`
+_See [how to update the hash with PBKDF2](PBKDF2#arrows_counterclockwise-how-to-update-the-hash) first._ 
+
+This section is very similar, but uses `withCompressedPBKDF2()` instead of `withPBKDF2()`
 ```java
 String hashFromDB = getHashFromDatabase(user);
 String saltFromDB = getSaltFromDatabase(user);
