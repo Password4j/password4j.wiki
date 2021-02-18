@@ -1,4 +1,8 @@
-The compressed version of PBKDF2 does not add any security to the original [PBKDF2](PBKDF2), but the resulting hash has encoded the parameters and the salt.
+The compressed version of PBKDF2 does not add any security to the original [PBKDF2](PBKDF2), but the resulting hash has encoded the parameters and the salt in the following form:
+
+```
+$ {algorithm identifier} $ {salt in base64} $ {hash in base64}
+```
 
 ## 📑 Define Compressed PBKDF2 parameters
 _See how to [define PBKDF2 parameters](PBKDF2#-define-pbkdf2-parameters) first._
