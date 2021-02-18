@@ -5,7 +5,7 @@ In this page you will find advices on which configuration is better.
 |-|-|-|-|-|-|-|
 | **Message Digest** | :x: | :x: | :x: | :x: | :x: | :x: |
 | **PBKDF2** | :x: | ✅  | :x: | :x: | :x: | :x: |
-| **bcrypt** | 🟡   | ✅  | ✅  | :x: | :x: | ✅ |
+| **bcrypt** | ✅ ≤ 100ms   | ✅  | ✅  | :x: | :x: | ✅ |
 | **scrypt** |  ✅ | ✅  | ✅ > 100ms  | 🟡   | :x: | :x: |
 | **Argon2** | ✅ | ✅  |✅ > 100ms  | ✅  | ✅ (`d`, `id`) | ✅ (`i`, `id`) |
 
