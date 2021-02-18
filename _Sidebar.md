@@ -10,6 +10,6 @@
 ### 🔑 [scrypt](Scrypt)
 ### 🔑 [Argon2](Argon2)
 ***
-### 📝  [Properties](Performance)
+### 📝  [Properties](Properties)
 ***
 ### 🏁 [Performance](Performance)
