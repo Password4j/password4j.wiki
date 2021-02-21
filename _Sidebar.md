@@ -13,4 +13,4 @@
 ### 📝  [Properties](Properties)
 ### 🎯  [Recommended settings](Recommended-settings)
 ***
-### 🍺 [Developer guide](DeveloperGuide)
+### 🍺 [Developer guide](Developer-Guide)
