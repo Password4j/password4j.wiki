@@ -3,11 +3,11 @@ In this page you will find advices on which configuration is better.
 # Overview
 | Algorithm | Should I use it? | CPU resistant | GPU/[ASIC](https://en.wikipedia.org/wiki/Application-specific_integrated_circuit) resistant | [FPGA](https://en.wikipedia.org/wiki/Field-programmable_gate_array) resistant | [SCA](https://en.wikipedia.org/wiki/Side-channel_attack) resistant | [TMTO](https://en.wikipedia.org/wiki/Space%E2%80%93time_tradeoff) resistant |
 |-|-|-|-|-|-|-|
-| **Message Digest** | :x: | :x: | :x: | :x: | :x: | :x: |
-| **PBKDF2** | :x: | ✅  | :x: | :x: | :x: | :x: |
-| **bcrypt** | ✅ ≤ 100ms   | ✅  | ✅  | :x: | :x: | ✅ |
-| **scrypt** |  ✅ | ✅  | ✅ > 100ms  | 🟡   | :x: | :x: |
-| **Argon2** | ✅ | ✅  |✅ > 100ms  | ✅  | ✅ (`d`, `id`) | ✅ (`i`, `id`) |
+| **Message Digest** | :red_circle: | :red_circle: | :red_circle: | :red_circle: | :red_circle: | :red_circle: |
+| **PBKDF2** | :red_circle: | :green_circle:  | :red_circle: | :red_circle: | :red_circle: | :red_circle: |
+| **bcrypt** | :green_circle: ≤ 100ms   | :green_circle:  | :green_circle:  | :red_circle: | :red_circle: | :green_circle: |
+| **scrypt** |  :green_circle: | :green_circle:  | :green_circle: > 100ms  | :yellow_circle:  | :red_circle: | :red_circle: |
+| **Argon2** | :green_circle: | :green_circle:  |:green_circle: > 100ms  | :green_circle:  | :green_circle: (`d`, `id`) | :green_circle: (`i`, `id`) |
 
 # PBKDF2
 Not recommended due to its vulnerabilities to GPU/ASIC attacks.
