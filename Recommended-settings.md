@@ -7,7 +7,7 @@ In this page you will find advices on which configuration is better.
 | **PBKDF2** | :red_circle: | :green_circle:  | :red_circle: | :red_circle: | :red_circle: | :red_circle: |
 | **bcrypt** | :green_circle: ≤ 100ms   | :green_circle:  | :green_circle:  | :red_circle: | :red_circle: | :green_circle: |
 | **scrypt** |  :green_circle: | :green_circle:  | :green_circle: > 100ms  | :yellow_circle:  | :red_circle: | :red_circle: |
-| **Argon2** | :green_circle: | :green_circle:  |:green_circle: > 100ms  | :green_circle:  | :green_circle: (`d`, `id`) | :green_circle: (`i`, `id`) |
+| **Argon2** | :green_circle: | :green_circle:  |:green_circle: > 100ms  | :green_circle:  | :green_circle: `d`, `id` | :green_circle: `i`, `id` |
 
 # PBKDF2
 Not recommended due to its vulnerabilities to GPU/ASIC attacks.
