@@ -13,29 +13,29 @@ The suggested version of the algorithm is `b`, the latest one. The other version
 You can define a singleton custom bcrypt function by calling `BCryptFunction.getInstance(BCrypt, int)` or `BCryptFunction.getInstance(int)`
 
 ```java
-BCryptFunction bcrypt = BCryptFunction.getInstance(BCrypt.Y, 11);
+BcryptFunction bcrypt = BcryptFunction.getInstance(Bcrypt.Y, 11);
 ```
 In this case you have created a singleton instance which uses version `y` of bcrypt and has a cost factor of 2<sup>11</sup> = 2048.
 
 
 Alternatively if you have defined the parameters in the `psw4j.properties` file
 ```java
-BCryptFunction bcrypt = AlgorithmFinder.getBCryptInstance();
+BcryptFunction bcrypt = AlgorithmFinder.getBcryptInstance();
 ```
 
-Additionally you can create a `BCryptFunction` singleton instance from the hash, since all the parameters required are stored into it.
+Additionally you can create a `BcryptFunction` singleton instance from the hash, since all the parameters required are stored into it.
 
 ```java
 String hashed = "$2y$06$9JujYcoWPmifvFA3RUP90e5rSEHAb5Ye6iv3.G9ikiHNv5cxjNEse";
 
-BCryptFunction bcrypt = BCryptFunction.getInstanceFromHash(hashed);
+BcryptFunction bcrypt = BcryptFunction.getInstanceFromHash(hashed);
 ```
 
 ## #️⃣ How to hash passwords
 Hashing passwords with bcrypt can be done quite easily.
 
 ```java
-Hash hash = Password.hash(plainTextPassword).withBCrypt();
+Hash hash = Password.hash(plainTextPassword).withBcrypt();
 
 hash.getResult(); // $2b$10$LgfYWkbzEvQ4JakH7rOvHe0y8pHKF9OaFgwUZ2q7W2FFZmZzJYlfS
 ```
@@ -43,7 +43,7 @@ This approach takes the parameters from `psw4j.properties` file (like `Algorithm
 However it's possible to use user-defined parameters as we saw previously
 
 ```java
-BCryptFunction myBcrypt = BCryptFunction.getInstance(BCrypt.Y, 11);
+BcryptFunction myBcrypt = BcryptFunction.getInstance(Bcrypt.Y, 11);
 
 Password.hash(plainTextPassword).with(myBcrypt);
 
@@ -72,14 +72,14 @@ The salt is always encoded within the hash.
 ```java
 String hashFromDB = getHashFromDatabase(user);
 
-boolean verified = Password.check(userProvidedPassword, hashFromDB).withBCrypt();
+boolean verified = Password.check(userProvidedPassword, hashFromDB).withBcrypt();
 ```
 The parameters used are taken from your `psw4j.properties` file.
 Alternatively you can define your own parameters
 ```java
 String hashFromDB = getHashFromDatabase(user);
 
-BCryptFunction myBcrypt = BCryptFunction.getInstance(BCrypt.Y, 11);
+BcryptFunction myBcrypt = BcryptFunction.getInstance(Bcrypt.Y, 11);
 
 boolean verified = Password.check(userProvidedPassword, hashFromDB).with(myBcrypt);
 ```
@@ -89,7 +89,7 @@ If you want to migrate your cryptographic hashes from the original configuration
 ```java
 String hashFromDB = getHashFromDatabase(user);
 
-BCryptFunction myBcrypt = BCryptFunction.getInstance(BCrypt.B, 12);
+BcryptFunction myBcrypt = BcryptFunction.getInstance(Bcrypt.B, 12);
 
 HashUpdate update = Password.check(userProvidedPassword, hashFromDB)
                             .andUpdate()
@@ -105,7 +105,7 @@ if(update.isVerified())
 
 You can switch to any other hashing function offered by Password4j (for example Argon2)
 ```java
-BCryptFunction oldFunction = BCryptFunction.getInstance(BCrypt.A, 10);
+BcryptFunction oldFunction = BCryptFunction.getInstance(Bcrypt.A, 10);
 Argon2Function newFunction = AlgorithmFinder.getArgon2Function();
 
 HashUpdate update = Password.check(userProvidedPassword, hashFromDB)
