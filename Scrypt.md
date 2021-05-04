@@ -12,36 +12,36 @@ scrypt accepts 4 parameters: the **work factor** which defines the CPU/memory co
 
 You can define a singleton custom scrypt function by calling `ScryptFunction.getInstance(int, int, int, int)` or `ScryptFunction.getInstance(int, int, int)`
 ```java
-SCryptFunction scrypt = SCryptFunction.getInstance(16384, 8, 2, 128);
+ScryptFunction scrypt = ScryptFunction.getInstance(16384, 8, 2, 128);
 ```
 In this case you have created a singleton instance which uses a work factor of 2<sup>14</sup>, with 8 bytes memory blocks, a parallelisation cost of 2 and that produces a 128 bytes derived key.
 
 
 Alternatively if you have defined the parameters in the `psw4j.properties` file
 ```java
-SCryptFunction scrypt = AlgorithmFinder.getSCryptInstance();
+ScryptFunction scrypt = AlgorithmFinder.getScryptInstance();
 ```
-Additionally you can create a `SCryptFunction` singleton instance from the hash, since all the parameters required are stored into it.
+Additionally you can create a `ScryptFunction` singleton instance from the hash, since all the parameters required are stored into it.
 
 ```java
 String hashed = "$s0$e0801$c2FsdA==$dFcxr0SE8yOWiWntoomu7gBbWQOsVh5kpayhIXl793NO+f1YQi4uIhg7ysup7Ie6DIO3oueI8Dzg2gZGNDPNpg==";
 
-SCryptFunction scrypt = SCryptFunction.getInstanceFromHash(hashed);
+ScryptFunction scrypt = ScryptFunction.getInstanceFromHash(hashed);
 ```
 
 ## #️⃣ How to hash passwords
 Hashing passwords with scrypt can be done quite easily.
 
 ```java
-Hash hash = Password.hash(plainTextPassword).withSCrypt();
+Hash hash = Password.hash(plainTextPassword).withScrypt();
 
 hash.getResult(); // $s0$e0801$c2FsdA==$dFcxr0SE8yOWiWntoomu7gBbWQOsVh5kpayhIXl793NO+f1YQi4uIhg7ysup7Ie6DIO3oueI8Dzg2gZGNDPNpg==
 ```
-This approach takes the parameters from `psw4j.properties` file (like `AlgorithmFinder.getSCryptInstance()`).
+This approach takes the parameters from `psw4j.properties` file (like `AlgorithmFinder.getScryptInstance()`).
 However it's possible to use user-defined parameters as we saw previously
 
 ```java
-SCryptFunction myScrypt = SCryptFunction.getInstance(16384, 8, 2, 128);
+ScryptFunction myScrypt = ScryptFunction.getInstance(16384, 8, 2, 128);
 
 Password.hash(plainTextPassword).with(myScrypt);
 
@@ -51,18 +51,18 @@ You have two way to define the cryptographic salt.
 #### Explicit
 Method `addSalt(String)` make you define the intended salt.
 ```java
-Hash hash = Password.hash(plainTextPassword).addSalt("a1b2c3d4").withSCrypt();
+Hash hash = Password.hash(plainTextPassword).addSalt("a1b2c3d4").withScrypt();
 ```
 For security reasons, the salt must never be the same.
 
 #### Randomly
 Method `addRandomSalt(int)` adds a random generated salt with a defined length (in bytes)
 ```java
-Hash hash = Password.hash(plainTextPassword).addRandomSalt(42).withSCrypt();
+Hash hash = Password.hash(plainTextPassword).addRandomSalt(42).withScrypt();
 ```
 Alternatively, you can use `addRandomSalt()` (no arguments) to define a random salt of 64 bytes
 ```java
-Hash hash = Password.hash(plainTextPassword).addRandomSalt().withSCrypt();
+Hash hash = Password.hash(plainTextPassword).addRandomSalt().withScrypt();
 ```
 
 ### Add pepper
@@ -70,12 +70,12 @@ Hash hash = Password.hash(plainTextPassword).addRandomSalt().withSCrypt();
 Method `addPepper(CharSequence)` make you define the intended pepper.
 
 ```java
-Hash hash = Password.hash(plainTextPassword).addPepper("AlicePepper").withSCrypt();
+Hash hash = Password.hash(plainTextPassword).addPepper("AlicePepper").withScrypt();
 ```
 
 Alternatively you can define the pepper in the `psw4j.properties` file at the property `global.pepper`
 ```java
-Hash hash = Password.hash(plainTextPassword).addPepper().withSCrypt();
+Hash hash = Password.hash(plainTextPassword).addPepper().withScrypt();
 ```
 
 The pepper is always prepended.
@@ -86,14 +86,14 @@ The salt is always encoded within the hash.
 ```java
 String hashFromDB = getHashFromDatabase(user);
 
-boolean verified = Password.check(userProvidedPassword, hashFromDB).withSCrypt();
+boolean verified = Password.check(userProvidedPassword, hashFromDB).withScrypt();
 ```
 The parameters used are taken from your `psw4j.properties` file.
 Alternatively you can define your own parameters
 ```java
 String hashFromDB = getHashFromDatabase(user);
 
-SCryptFunction myScrypt = SCryptFunction.getInstance(16384, 8, 2, 128);
+ScryptFunction myScrypt = ScryptFunction.getInstance(16384, 8, 2, 128);
 
 boolean verified = Password.check(userProvidedPassword, hashFromDB).with(myScrypt);
 ```
@@ -104,7 +104,7 @@ If you want to migrate your cryptographic hashes from the original configuration
 ```java
 String hashFromDB = getHashFromDatabase(user);
 
-SCryptFunction myScrypt = SCryptFunction.getInstance(16384, 8, 2, 128);
+ScryptFunction myScrypt = ScryptFunction.getInstance(16384, 8, 2, 128);
 
 HashUpdate update = Password.check(userProvidedPassword, hashFromDB)
                             .andUpdate()
@@ -120,7 +120,7 @@ if(update.isVerified())
 
 You can switch to any other hashing function offered by Password4j (for example Argon2)
 ```java
-SCryptFunction oldFunction = AlgorithmFinder.getSCryptFunction();
+ScryptFunction oldFunction = AlgorithmFinder.getScryptFunction();
 Argon2Function newFunction = AlgorithmFinder.getArgon2Function();
 
 HashUpdate update = Password.check(userProvidedPassword, hashFromDB)
