@@ -54,7 +54,7 @@ We always recommend at least 10 rounds.
 If your application requires `n` milliseconds in order to hash a password and you don't know how many rounds to use, you can use the `SystemChecker` tool.
 ```java
 long n = 300;
-BenchmarkResult<BCryptFunction> result = SystemChecker.benchmarkBcrypt(n);
+BenchmarkResult<BcryptFunction> result = SystemChecker.benchmarkBcrypt(n);
 
 int rounds = result.getPrototype().getLogarithmicRounds(); // 12
 long realElapsed = result.getElapsed() // 247
@@ -76,7 +76,7 @@ Always use a work factor of 2<sup>14</sup> or greater.
 If your application requires `n` milliseconds in order to hash a password and you don't know what work factor to use, you can use the `SystemChecker` tool.
 ```java
 long n = 300;
-BenchmarkResult<SCryptFunction> result = SystemChecker.findWorkFactorForSCrypt(n, 8, 1);
+BenchmarkResult<ScryptFunction> result = SystemChecker.findWorkFactorForScrypt(n, 8, 1);
 
 int workFactor = result.getPrototype().getWorkFactor(); // 32768
 long realElapsed = result.getElapsed() // 218
@@ -84,7 +84,7 @@ long realElapsed = result.getElapsed() // 218
 Once you have the work factor, you can run a similar test for the block size (resource)
 ```java
 long n = 300;
-BenchmarkResult<SCryptFunction> result = SystemChecker.findResourcesForSCrypt(n, 32768, 1);
+BenchmarkResult<ScryptFunction> result = SystemChecker.findResourcesForScrypt(n, 32768, 1);
 
 int resources = result.getPrototype().getResources(); // 9
 long realElapsed = result.getElapsed() // 240
