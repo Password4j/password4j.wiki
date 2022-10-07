@@ -4,9 +4,9 @@
 Argon2 accepts 6 parameters: the **memory** required for computation, the number of **iterations** , the **number of threads**, the desired **key length**, the **type** (`i`, `d`, or `id`) and the **version** of the algorithm.
 | Name           | Default value | Properties         | Description                                                                                            |
 |----------------|---------------|--------------------------|--------------------------------------------------------------------------------------------------------|
-| **Memory** | 12       | `hash.argon2.memory`  | Defines amount of memory (in kibibytes) to use. |
-| **Iterations**     | 20         | `hash.argon2.iterations` | Defines number of iterations to perform.  |
-| **Parallelisation**  | 2           | `hash.argon2.parallelism`     | Defines the degree of parallelism (number of threads). |
+| **Memory** | 15       | `hash.argon2.memory`  | Defines amount of memory (in kibibytes) to use. |
+| **Iterations**     | 2         | `hash.argon2.iterations` | Defines number of iterations to perform.  |
+| **Parallelisation**  | 1           | `hash.argon2.parallelism`     | Defines the degree of parallelism (number of threads). |
 | **Output length**  | 32           | `hash.argon2.length`     | Defines the desired length of the final derived key.   |
 | **Type**  | Argon2id           | `hash.argon2.type`     | Defines the desired type of the algorithm.   |
 | **Version**  | 19           | `hash.argon2.version`     | The current version is 0x13 (19 decimal).    |
