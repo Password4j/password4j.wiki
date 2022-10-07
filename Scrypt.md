@@ -4,7 +4,7 @@
 scrypt accepts 4 parameters: the **work factor** which defines the CPU/memory cost, the **resources** which fine-tunes sequential memory read size and performance, the **parallelisation** level and the desired **key length**.
 | Name           | Default value | Properties         | Description                                                                                            |
 |----------------|---------------|--------------------------|--------------------------------------------------------------------------------------------------------|
-| **Work factor (N)** | 32768       | `hash.scrypt.workfactor`  | Defines the CPU/memory cost. Must be a power of 2. |
+| **Work factor (N)** | 65536       | `hash.scrypt.workfactor`  | Defines the CPU/memory cost. Must be a power of 2. |
 | **Resources (r)**     | 8         | `hash.scrypt.resources` | Defines the size of memory blocks.  |
 | **Parallelisation (p)**  | 1           | `hash.scrypt.parallelization`     | Defines the cost of parallelisation for an attacker. |
 | **Output length**  | 64           | `hash.scrypt.derivedKeyLength`     | Defines the desired length of the final derived key    |
