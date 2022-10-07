@@ -4,9 +4,9 @@
 PBKDF2 accepts 3 parameters: the **algorithm** used as pseudo-random function, the number of **iterations** and the desired **length** of the output in bytes.
 | Name           | Default value | Properties         | Description                                                                                            |
 |----------------|---------------|--------------------------|--------------------------------------------------------------------------------------------------------|
-| **Algorithm** | SHA-512       | `hash.pbkdf2.algorithm`  | Defines the pseudo-random function from the HMAC family                                                |
-| **Iterations**     | 64000         | `hash.pbkdf2.iterations` | Defines the number of times the pseudo-random function is applied to the password along with the salt  |
-| **Output length**  | 512           | `hash.pbkdf2.length`     | Defines the desired length of the final derived key                                                    |
+| **Algorithm** | SHA-256       | `hash.pbkdf2.algorithm`  | Defines the pseudo-random function from the HMAC family                                                |
+| **Iterations**     | 310000         | `hash.pbkdf2.iterations` | Defines the number of times the pseudo-random function is applied to the password along with the salt  |
+| **Output length**  | 256           | `hash.pbkdf2.length`     | Defines the desired length of the final derived key                                                    |
 
 The HMAC is defined via `com.password4j.types.Hmac` enum. In case your JVM does not support a specific HMAC declared in this enum a `UnsupportedOperationException` is thrown.
 On the other hand, if you want to use a HMAC function not listed in the enum, you can specify it as a `String`.
