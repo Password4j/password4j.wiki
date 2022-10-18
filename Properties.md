@@ -31,6 +31,11 @@ Additionally you can read this value with
 String pepper = PepperGenerator.get();
 ```
 If omitted, the default value is null.
+### `global.banner` (boolean)
+Prints the application banner in `System.out` when `Password` class is loaded. If set to false the banner is not displayed
+
+If omitted, the default value is true.
+
 ## Message Digest
 This set of properties is used when using a `MessageDigestFunction` (`.withMessageDigest()`) or `AlgorithmFinder.getMessageDigestInstance()`
 ### `hash.md.algorithm` (String)
@@ -137,7 +142,7 @@ If omitted, the default value is `19`
 The following is an example file and should never be used in production.
 ```properties
 global.random.strong=false
-
+global.banner=true
 global.pepper=AlicePepper
 
 hash.md.algorithm=SHA-512
