@@ -1,16 +1,16 @@
 [![Password4j documentation](https://i.imgur.com/1C6H0Xw.png)](https://github.com/Password4j/password4j/wiki)
 
-### 💿  [Setup](./Setting-up-Password4j)
+### 💿  [Setup](./wiki/Setting-up-Password4j)
 
-### :computer: [Usage](./Usage-of-Password4j)
+### :computer: [Usage](./wiki/Usage-of-Password4j)
 ***
-### 🔑 [PBKDF2](PBKDF2)
-### 🔑 [Compressed PBKDF2](CompressedPBKDF2)
-### 🔑 [bcrypt](BCrypt)
-### 🔑 [scrypt](Scrypt)
-### 🔑 [Argon2](Argon2)
+### 🔑 [PBKDF2](./wiki/PBKDF2)
+### 🔑 [Compressed PBKDF2](./wiki/CompressedPBKDF2)
+### 🔑 [bcrypt](./wiki/BCrypt)
+### 🔑 [scrypt](./wiki/Scrypt)
+### 🔑 [Argon2](./wiki/Argon2)
 ***
-### 📝  [Properties](Properties)
-### 🎯  [Recommended settings](Recommended-settings)
+### 📝  [Properties](./wiki/Properties)
+### 🎯  [Recommended settings](./wiki/Recommended-settings)
 ***
-### 🍺 [Developer guide](Developer-Guide)
+### 🍺 [Developer guide](./wiki/Developer-Guide)
