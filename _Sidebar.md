@@ -1,8 +1,8 @@
 [![Password4j documentation](https://i.imgur.com/1C6H0Xw.png)](https://github.com/Password4j/password4j/wiki)
 
-### 💿  [Setup](./wiki/Setting-up-Password4j)
+### 💿  [Setup](Setting-up-Password4j)
 
-### :computer: [Usage](./wiki/Usage-of-Password4j)
+### :computer: [Usage](Usage-of-Password4j)
 ***
 ### 🔑 [PBKDF2](./wiki/PBKDF2)
 ### 🔑 [Compressed PBKDF2](./wiki/CompressedPBKDF2)
