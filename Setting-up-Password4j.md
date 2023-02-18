@@ -13,7 +13,7 @@ If you are working on a Maven project, you can add the following dependency
 <dependency>
     <groupId>com.password4j</groupId>
     <artifactId>password4j</artifactId>
-    <version>1.6.3</version>
+    <version>1.7.0</version>
 </dependency>
 ```
 See on the sidebar of this wiki what is the last stable version on Maven Central.
@@ -28,14 +28,14 @@ repositories {
 }
 
 dependencies {
-    implementation 'com.password4j:password4j:1.6.3'
+    implementation 'com.password4j:password4j:1.7.0'
 }
 ```
 
 #### Scala SBT 
 Add to the managed dependencies of your `build.sbt` the latest version:
 ```shell script
-libraryDependencies += "com.password4j" % "password4j" % "1.6.3"
+libraryDependencies += "com.password4j" % "password4j" % "1.7.0"
 ```
 
 #### JAR
