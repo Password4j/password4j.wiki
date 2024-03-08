@@ -34,7 +34,7 @@ If omitted, the default value is null.
 ### `global.banner` (boolean)
 Prints the application banner in `System.out` when `Password` class is loaded. If set to false the banner is not displayed
 
-If omitted, the default value is true.
+If omitted, the default value is false.
 
 ## Message Digest
 This set of properties is used when using a `MessageDigestFunction` (`.withMessageDigest()`) or `AlgorithmFinder.getMessageDigestInstance()`
