@@ -2,6 +2,6 @@
 [![Maven Central](https://maven-badges.herokuapp.com/maven-central/com.password4j/password4j/badge.svg?color=purple)](https://maven-badges.herokuapp.com/maven-central/com.password4j/password4j)
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
 
-**[Password4j &copy; 2023](https://password4j.com/)**
+**[Password4j &copy; 2024](https://password4j.com/)**
 
-_Created by David Bertoldi_
+_Created by David Bertoldi_ with 🗿 
